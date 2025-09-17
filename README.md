@@ -18,6 +18,13 @@ A React-based dynamic dashboard application that allows users to customize their
 3. **Placeholder Widgets**: For widgets with no data
 4. **Custom Widgets**: User-created widgets with custom content
 
+
+## Screenshots
+<img width="1898" height="945" alt="image" src="https://github.com/user-attachments/assets/8c98bbd3-b793-4e7a-bd2e-837cc0a232ce" />
+
+
+<img width="1914" height="943" alt="image" src="https://github.com/user-attachments/assets/de0f7b82-a2a9-42b1-93dd-c5f1ba914a28" />
+
 ## Getting Started
 
 ### Prerequisites
