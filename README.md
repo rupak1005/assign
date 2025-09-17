@@ -2,6 +2,9 @@
 
 A React-based dynamic dashboard application that allows users to customize their dashboard with various widgets organized into categories.
 
+
+## Live Link
+[https://assign-nine-xi.vercel.app/]
 ## Features
 
 - **Dynamic Widget System**: Add and remove widgets dynamically from categories
