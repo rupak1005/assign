@@ -1,4 +1,9 @@
 import React from 'react';
+import { Card, CardHeader, CardTitle, CardContent } from './ui/card';
+import { Button } from './ui/button';
+import { X, BarChart3 } from 'lucide-react';
+import DonutChart from './DonutChart';
+import BarChart from './BarChart';
 
 const Widget = ({ widget, categoryId, onRemove }) => {
   const handleRemove = () => {
@@ -9,58 +14,33 @@ const Widget = ({ widget, categoryId, onRemove }) => {
     switch (widget.type) {
       case 'donut-chart':
         return (
-          <div className="donut-chart">
-            <div className="donut-center">
-              <span className="donut-total">{widget.data.total} Total</span>
-            </div>
-            <div className="donut-legend">
-              {widget.data.segments.map((segment, index) => (
-                <div key={index} className="legend-item">
-                  <div 
-                    className="legend-color" 
-                    style={{ backgroundColor: segment.color }}
-                  ></div>
-                  <span>{segment.label} ({segment.value})</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <DonutChart 
+            data={widget.data} 
+            title={widget.name}
+            total={widget.data.total}
+          />
         );
       
       case 'bar-chart':
         return (
-          <div className="bar-chart">
-            <div className="chart-summary">{widget.content}</div>
-            <div className="bar-segments">
-              {widget.data.segments.map((segment, index) => (
-                <div key={index} className="bar-segment">
-                  <div className="bar-label">
-                    {segment.label} ({segment.value})
-                  </div>
-                  <div 
-                    className="bar-fill" 
-                    style={{ 
-                      backgroundColor: segment.color,
-                      width: `${(segment.value / widget.data.total) * 100}%`
-                    }}
-                  ></div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <BarChart 
+            data={widget.data} 
+            title={widget.content}
+            total={widget.data.total}
+          />
         );
       
       case 'placeholder':
         return (
-          <div className="placeholder-content">
-            <div className="placeholder-icon">📊</div>
-            <div className="placeholder-text">{widget.content}</div>
+          <div className="flex flex-col items-center justify-center space-y-3 text-gray-400">
+            <BarChart3 className="h-8 w-8 opacity-30" />
+            <div className="text-sm font-medium text-gray-500">{widget.content}</div>
           </div>
         );
       
       default:
         return (
-          <div className="custom-content">
+          <div className="text-center text-gray-700 text-xs">
             <p>{widget.content}</p>
           </div>
         );
@@ -68,21 +48,24 @@ const Widget = ({ widget, categoryId, onRemove }) => {
   };
 
   return (
-    <div className="widget">
-      <div className="widget-header">
-        <h3 className="widget-title">{widget.name}</h3>
-        <button 
-          className="remove-widget-btn"
+    <Card className="min-w-[280px] flex-shrink-0 shadow-sm hover:shadow-md transition-shadow bg-white border border-gray-200 rounded-lg">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3 px-4 pt-4">
+        <CardTitle className="text-sm font-semibold text-gray-900">{widget.name}</CardTitle>
+        <Button 
+          variant="ghost" 
+          size="icon"
           onClick={handleRemove}
-          title="Remove widget"
+          className="h-6 w-6 text-gray-400 hover:text-red-500"
         >
-          ✕
-        </button>
-      </div>
-      <div className="widget-content">
-        {renderWidgetContent()}
-      </div>
-    </div>
+          <X className="h-3 w-3" />
+        </Button>
+      </CardHeader>
+      <CardContent className="pt-0 px-4 pb-4">
+        <div className="flex items-center justify-center min-h-[160px]">
+          {renderWidgetContent()}
+        </div>
+      </CardContent>
+    </Card>
   );
 };
 
