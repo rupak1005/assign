@@ -1,0 +1,145 @@
+{
+  "dashboardTitle": "CNAPP Dashboard",
+  "categories": [
+    {
+      "id": "cspm-executive",
+      "name": "CSPM Executive Dashboard",
+      "widgets": [
+        {
+          "id": "cloud-accounts",
+          "name": "Cloud Accounts",
+          "content": "2 Total - Connected (2), Not Connected (2)",
+          "type": "donut-chart",
+          "data": {
+            "total": 2,
+            "segments": [
+              {"label": "Connected", "value": 2, "color": "#3B82F6"},
+              {"label": "Not Connected", "value": 2, "color": "#E5E7EB"}
+            ]
+          }
+        },
+        {
+          "id": "cloud-account-risk",
+          "name": "Cloud Account Risk Assessment",
+          "content": "9659 Total - Failed (1689), Warning (681), Not available (36), Passed (7253)",
+          "type": "donut-chart",
+          "data": {
+            "total": 9659,
+            "segments": [
+              {"label": "Failed", "value": 1689, "color": "#EF4444"},
+              {"label": "Warning", "value": 681, "color": "#F59E0B"},
+              {"label": "Not available", "value": 36, "color": "#6B7280"},
+              {"label": "Passed", "value": 7253, "color": "#10B981"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cwpp-dashboard",
+      "name": "CWPP Dashboard",
+      "widgets": [
+        {
+          "id": "namespace-alerts",
+          "name": "Top 5 Namespace Specific Alerts",
+          "content": "No Graph data available!",
+          "type": "placeholder",
+          "data": null
+        },
+        {
+          "id": "workload-alerts",
+          "name": "Workload Alerts",
+          "content": "No Graph data available!",
+          "type": "placeholder",
+          "data": null
+        }
+      ]
+    },
+    {
+      "id": "registry-scan",
+      "name": "Registry Scan",
+      "widgets": [
+        {
+          "id": "image-risk-assessment",
+          "name": "Image Risk Assessment",
+          "content": "1470 Total vulnerabilities",
+          "type": "bar-chart",
+          "data": {
+            "total": 1470,
+            "segments": [
+              {"label": "Critical", "value": 0, "color": "#EF4444"},
+              {"label": "High", "value": 96, "color": "#F97316"},
+              {"label": "Medium", "value": 234, "color": "#F59E0B"},
+              {"label": "Low", "value": 1140, "color": "#6B7280"}
+            ]
+          }
+        },
+        {
+          "id": "image-security-issues",
+          "name": "Image Security Issues",
+          "content": "2 Total images",
+          "type": "bar-chart",
+          "data": {
+            "total": 2,
+            "segments": [
+              {"label": "Critical", "value": 2, "color": "#EF4444"},
+              {"label": "High", "value": 2, "color": "#F97316"},
+              {"label": "Medium", "value": 0, "color": "#F59E0B"},
+              {"label": "Low", "value": 0, "color": "#6B7280"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "availableWidgets": [
+    {
+      "id": "cloud-accounts",
+      "name": "Cloud Accounts",
+      "category": "CSPM",
+      "description": "Shows connected and disconnected cloud accounts"
+    },
+    {
+      "id": "cloud-account-risk",
+      "name": "Cloud Account Risk Assessment",
+      "category": "CSPM",
+      "description": "Displays risk assessment results for cloud accounts"
+    },
+    {
+      "id": "namespace-alerts",
+      "name": "Top 5 Namespace Specific Alerts",
+      "category": "CWPP",
+      "description": "Shows top namespace-specific security alerts"
+    },
+    {
+      "id": "workload-alerts",
+      "name": "Workload Alerts",
+      "category": "CWPP",
+      "description": "Displays alerts related to workloads"
+    },
+    {
+      "id": "image-risk-assessment",
+      "name": "Image Risk Assessment",
+      "category": "Image",
+      "description": "Shows vulnerability assessment for container images"
+    },
+    {
+      "id": "image-security-issues",
+      "name": "Image Security Issues",
+      "category": "Image",
+      "description": "Displays security issues found in images"
+    },
+    {
+      "id": "custom-widget-1",
+      "name": "Custom Widget 1",
+      "category": "Ticket",
+      "description": "A custom widget for ticket management"
+    },
+    {
+      "id": "custom-widget-2",
+      "name": "Custom Widget 2",
+      "category": "Ticket",
+      "description": "Another custom widget for tickets"
+    }
+  ]
+}
